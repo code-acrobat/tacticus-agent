@@ -54,7 +54,7 @@ from rank_up_report import run  # noqa: E402
 import energy_cost  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog/Data"
+DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog.Compiler/Data"
 CLIENT_CFG = HERE / "research/misc/bundle.js"  # ships the liveEventConfig blocks
 BUNDLED_CFG = HERE / "event-config.js"         # committed slices of those blocks
 GAMECONFIG = HERE / "research/datamine/gameconfig144.json"

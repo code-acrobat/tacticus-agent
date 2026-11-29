@@ -39,7 +39,7 @@ from collections import Counter
 
 BASE = pathlib.Path(__file__).resolve().parent
 DATA = (BASE / "research" / "tacticus-planner-api" / "src"
-        / "TacticusPlanner.GameCatalog" / "Data")
+        / "TacticusPlanner.GameCatalog.Compiler" / "Data")
 RAW = DATA / "datamine" / "raw" / "gameconfig"
 UNITS_FILE = RAW / "units" / "lineup.json"
 UPGRADES_FILE = RAW / "upgrades.json"

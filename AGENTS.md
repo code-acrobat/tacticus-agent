@@ -112,7 +112,7 @@ with the rest of `research/` — never commit, never quote its contents here).
 
 | Path | What it answers |
 |---|---|
-| `research/tacticus-planner-api/` | **The primary source — since 2026-11-06 a C# codebase that embeds the raw datamine and builds served datasets at runtime** (the old hand-kept `Data/*.json` files — units/, upgrades/, campaign-battles/, equipment/, npcs/, shops/, lres/ — are **deleted**). Read the raw datamine directly: `src/TacticusPlanner.GameCatalog/Data/datamine/raw/gameconfig/` (`units/lineup.json` = per-unit rank grid, `upgrades.json` = 560-item catalog with `crafting`, `battles/campaigns.json` = nodes/energy/loot/xp/enemies, `items.json` = 217 equipment, `units/npc.json` = traits+alliance, `shop/`, `loot/`) + curated files at `Data/curated/` (`campaign-curation.json` group→prefix, `event-occurrences.json`/`event-definitions.json`, `guild-raid-meta/guild-raid-comps.json`) + top-level `Data/drop-chances.json` (33 rows, unchanged). Authoritative map: planner repo `.agents/skills/game-catalog-data/SKILL.md`. AGPL-3.0. |
+| `research/tacticus-planner-api/` | **The primary source — since 2026-11-06 a C# codebase that embeds the raw datamine and builds served datasets at runtime** (the old hand-kept `Data/*.json` files — units/, upgrades/, campaign-battles/, equipment/, npcs/, shops/, lres/ — are **deleted**). Read the raw datamine directly: `src/TacticusPlanner.GameCatalog.Compiler/Data/datamine/raw/gameconfig/` (the project was split/renamed from `TacticusPlanner.GameCatalog` on 2026-11 — every tool's `DATA` constant follows the `.Compiler` name) (`units/lineup.json` = per-unit rank grid, `upgrades.json` = 560-item catalog with `crafting`, `battles/campaigns.json` = nodes/energy/loot/xp/enemies, `items.json` = 217 equipment, `units/npc.json` = traits+alliance, `shop/`, `loot/`) + curated files at `Data/curated/` (`campaign-curation.json` group→prefix, `event-occurrences.json`/`event-definitions.json`, `guild-raid-meta/guild-raid-comps.json`) + top-level `Data/drop-chances.json` (33 rows, unchanged). Authoritative map: planner repo `.agents/skills/game-catalog-data/SKILL.md`. AGPL-3.0. |
 | `research/tacticus-planner-apps/` | Sparse clone. `packages/game-catalog/src/schemas/` holds the zod schemas (incl. `upgrade.ts` with nested recipes) and `dataset-keys.ts` names the SPA's `/api/v1/game-catalog/*` endpoints — which are **not live**, so use the API repo instead. |
 | `research/datamine/` | Raw Snowprint config from `unrstuart/datamine_tacticus`. `gameconfig144.json` (23 MB) → `misc.campaignMercyWeightAdjustment` (**the mercy numbers**), `clientGameConfig.units.upgradeSlots.xpLevelRequirements` + `units.xpLevels` + `consumables.xpBooks` (the XP gate, thresholds and the 6 books — see "XP gate & XP economics"), `clientGameConfig.upgrades[id].gold` (apply cost: Common 10 / Uncommon 25 / Rare 75 / Epic 215 / Legendary 650 / Mythic 2000), `maxStamina:60` + `staminaRegenerationTime:300` + `staminaRegenerationAmount:1` (cap **60**, 1 energy/5 min = 288/day). `newCampaignData.json` → 1170 per-node drop rows — **not strict JSON, needs a lenient parser.** |
 | `research/misc/` | Wiki/tacticusdb scrapes, the planner SPA `bundle.js`, `liveconfig.json`, `globalgameconfig.json`, and the scratch scripts that produced the above. |
@@ -472,11 +472,11 @@ unprompted). The 2026-11-06 restructure (hand-kept `Data/*.json` deleted) cost
 7 broken tools after 40 days of staleness — sync often, diffs stay reviewable.
 
 **Last-known-good reference (the rollback):** note the planner HEAD before
-every pull — currently `d399388` (2026-11-15). A sync that fails the safety
+every pull — currently `366856a` (2026-11-28). A sync that fails the safety
 test is undone in one command, no network needed:
 
 ```bash
-git -C research/tacticus-planner-api checkout d399388   # then re-run the safety test
+git -C research/tacticus-planner-api checkout 366856a   # then re-run the safety test
 ```
 
 Update the SHA above after a sync that passes, and re-run the safety test

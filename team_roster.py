@@ -42,7 +42,7 @@ from rank_up_report import MOW_IDS, load_player, rank_name, run
 
 BASE = pathlib.Path(__file__).resolve().parent
 DATA = (BASE / "research" / "tacticus-planner-api" / "src" /
-        "TacticusPlanner.GameCatalog" / "Data")
+        "TacticusPlanner.GameCatalog.Compiler" / "Data")
 COMPS_FILE = DATA / "curated" / "guild-raid-meta" / "guild-raid-comps.json"
 UNITS_FILE = DATA / "datamine" / "raw" / "gameconfig" / "units" / "lineup.json"
 

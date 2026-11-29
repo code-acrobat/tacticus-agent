@@ -27,7 +27,7 @@ from pathlib import Path
 from rank_up_report import MOW_IDS
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog/Data"
+DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog.Compiler/Data"
 RAW = DATA / "datamine" / "raw" / "gameconfig"
 LRES_FILE = HERE / "lres-bile.json"
 ALL_LANES = ("alpha", "beta", "gamma")

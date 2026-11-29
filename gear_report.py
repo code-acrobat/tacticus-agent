@@ -71,7 +71,7 @@ BASE = pathlib.Path(__file__).resolve().parent
 GAMECONFIG = BASE / "research" / "datamine" / "gameconfig144.json"
 SHOP_PRICES = BASE / "tacticus-shop-prices.json"
 ITEMS_FILE = (BASE / "research" / "tacticus-planner-api" / "src"
-              / "TacticusPlanner.GameCatalog" / "Data" / "datamine" / "raw"
+              / "TacticusPlanner.GameCatalog.Compiler" / "Data" / "datamine" / "raw"
               / "gameconfig" / "items.json")
 # served-name renames the planner applies to raw stats (SKILL.md)
 STAT_RENAME = {"critDmg": "critDamage", "critDmgBonus": "critDamageBonus",

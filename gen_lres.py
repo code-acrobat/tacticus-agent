@@ -18,7 +18,7 @@ from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog/Data"
+DATA = HERE / "research/tacticus-planner-api/src/TacticusPlanner.GameCatalog.Compiler/Data"
 RAW = DATA / "datamine" / "raw" / "gameconfig"
 
 ACE = "Acing"

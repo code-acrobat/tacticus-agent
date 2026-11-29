@@ -75,7 +75,7 @@ def members():
                  "lres-bile.json"):
         yield BASE / name
     data = (BASE / "research" / "tacticus-planner-api" / "src" /
-            "TacticusPlanner.GameCatalog" / "Data")
+            "TacticusPlanner.GameCatalog.Compiler" / "Data")
     yield from sorted(data.rglob("*"))
     yield BASE / "research" / "datamine" / "gameconfig144.json"
 
